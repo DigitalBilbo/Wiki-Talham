@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talham</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="helper">Cliquez sur un lieu pour faire apparaître son parchemin.</div>
+       <div class="grand-parchemin" id="grandParchemin">
+        <div class="rouleau gauche"></div>
+        <div class="map-wrapper" id="mapWrapper">
+            <img id="map-image" src="Carte_Talham.jpg" alt="Carte">
+            <div id="hotspot-container"></div>
+            <div id="loupe"></div>
+        </div>
+        <div class="rouleau droite"></div>       
+    </div>
+
+    <!-- Le Parchemin Flottant -->
+    <div id="parchment-modal">
+        <h2 id="modalTitle">Titre</h2>
+        <p id="modalDescription">Description</p>
+        <button class="close-parchment" onclick="closeModal()">Fermer</button>
+    </div>
+    <script src="lieux.js"></script>
+      <script src="script.js"></script>
+
+</body>
+</html>

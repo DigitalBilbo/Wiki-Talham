@@ -1,0 +1,122 @@
+:root {
+            --gold: #c5a059;
+            --dark-bg: #050505;
+            --text-color: #e0d8c0;
+            --ink: #2b1b0a; 
+            --parchment-bg: #f2e8c9; 
+            --debug-color: rgba(197, 160, 89, 0.1);
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; 
+            background: var(--dark-bg); font-family: 'Lora', serif; 
+            display: flex; align-items: center; justify-content: center; 
+        }
+
+        /* --- CONTENEUR GLOBAL DU PARCHEMIN --- */
+        .grand-parchemin {
+            position: relative;
+            display: inline-block;
+            max-width: 100vw;
+            max-height: 100vh;
+        }
+
+        /* --- ANIMATION DE LA CARTE --- */
+        .map-wrapper { 
+            position: relative; display: inline-block; max-width: 100vw; max-height: 100vh; line-height: 0; cursor: crosshair;
+            clip-path: inset(0 50% 0 50%); 
+            transition: clip-path 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .grand-parchemin.ouverte .map-wrapper {
+            clip-path: inset(0 0 0 0);
+        }
+
+        #map-image { 
+            max-width: 100vw; max-height: 100vh; display: block; filter: brightness(0.8) sepia(0.2); 
+        }
+
+        /* --- LE DESIGN DES ROULEAUX RÉALISTES --- */
+        .rouleau {
+            position: absolute;
+            top: -5px; bottom: -5px; 
+            width: 45px; 
+            z-index: 60;
+            background-image: 
+                url('https://www.transparenttextures.com/patterns/paper-fibers.png'),
+                linear-gradient(to right, #4a331c 0%, #c5a059 15%, #fdf5d3 40%, #fdf5d3 50%, #d1a95e 75%, #2e1f10 100%);
+            border-radius: 3px;
+            transition: left 2.5s cubic-bezier(0.4, 0, 0.2, 1), right 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Manches en bois et or */
+        .rouleau::before, .rouleau::after {
+            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+            width: 16px; height: 45px;
+            background: linear-gradient(to bottom, #ffd700 0%, #b8860b 15%, #1a0f05 15%, #1a0f05 20%, #4a2e15 20%, #8b5a2b 50%, #4a2e15 80%, #1a0f05 80%, #1a0f05 85%, #b8860b 85%, #ffd700 100%);
+            box-shadow: inset 5px 0 5px rgba(0,0,0,0.6), inset -5px 0 5px rgba(0,0,0,0.6), 0 5px 15px rgba(0,0,0,0.8);
+            border-radius: 4px; z-index: -1; 
+        }
+        .rouleau::before { top: -38px; }
+        .rouleau::after { bottom: -38px; }
+
+        /* --- ANIMATION DES ROULEAUX ET OMBRES --- */
+        .rouleau.gauche { 
+            left: 50%; margin-left: -22px; 
+            box-shadow: 20px 0 30px -5px rgba(0,0,0,0.85); 
+            border-right: 1px solid rgba(46, 31, 16, 0.8); 
+        }
+        .rouleau.droite { 
+            right: 50%; margin-right: -22px; 
+            box-shadow: -20px 0 30px -5px rgba(0,0,0,0.85); 
+            border-left: 1px solid rgba(46, 31, 16, 0.8);
+        }
+        .grand-parchemin.ouverte .rouleau.gauche { left: 0%; margin-left: -22px; }
+        .grand-parchemin.ouverte .rouleau.droite { right: 0%; margin-right: -22px; }
+
+        /* --- APPARITION DES POINTS D'INTÉRÊT --- */
+        #hotspot-container { opacity: 0; transition: opacity 1.5s ease-in; }
+        #hotspot-container.visible { opacity: 1; }
+
+        .hotspot {
+            position: absolute; width: 15px; height: 15px; transform: translate(-50%, -50%);
+            background: rgba(98, 23, 17, 0.1); border: 1px solid rgba(98, 23, 17, 0.2);
+            border-radius: 50%; cursor: pointer; z-index: 10; transition: all 0.3s;
+        }
+        .hotspot:hover { background: rgba(98, 23, 17, 0.2); border: 1px solid rgba(98, 23, 17, 0.8); box-shadow: 0 0 10px rgba(98, 23, 17, 0.5); }
+
+        /* --- LOUPE ET CLONES --- */
+        #loupe {
+            position: absolute; border: 1px solid #621711; border-radius: 50%;
+            width: 250px; height: 250px; display: none; pointer-events: none;
+            box-shadow: 0 0 30px #000; background-repeat: no-repeat; z-index: 50;
+            background-color: var(--dark-bg); overflow: hidden;
+        }
+        .hotspot-clone {
+            position: absolute; width: 22px; height: 22px;
+            background: rgba(98, 23, 17, 0.2); border: 1px solid rgba(98, 23, 17, 0.5);
+            border-radius: 50%; transform: translate(-50%, -50%);
+        }
+
+        /* --- PARCHEMIN DESCRIPTIF (MODAL) --- */
+        #parchment-modal {
+            position: fixed; z-index: 1000; width: 280px; background: var(--parchment-bg);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            color: var(--ink); padding: 20px; box-shadow: 5px 5px 25px rgba(0,0,0,0.7);
+            border-left: 8px solid #8b4513; display: none; flex-direction: column;
+            pointer-events: auto; clip-path: inset(0 0 100% 0); transition: clip-path 0.5s ease-out;
+        }
+        #parchment-modal.open { display: flex; clip-path: inset(0 0 0 0); }
+        #parchment-modal h2 {
+            font-family: 'Cinzel'; font-size: 1.2em; margin: 0 0 10px 0;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.3); color: #5d3a1a;
+        }
+        #parchment-modal p { font-size: 0.95em; line-height: 1.4; margin: 0; font-style: italic; }
+        .close-parchment {
+            align-self: flex-end; margin-top: 15px; background: none; border: 1px solid #8b4513; color: #8b4513;
+            font-family: 'Cinzel'; font-size: 0.7em; padding: 3px 8px; cursor: pointer; transition: all 0.2s;
+        }
+        .close-parchment:hover { background: #8b4513; color: white; }
+
+        /* --- TEXTE D'AIDE --- */
+        #helper { position: fixed; bottom: 15px; width: 100%; text-align: center; color: var(--gold); font-size: 12px; pointer-events: none; opacity: 0.6; }
